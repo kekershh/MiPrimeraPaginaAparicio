@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Buscar Cliente{% endblock %}
+
+{% block content %}
+    <h2>Buscar Cliente</h2>
+    
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Buscar</button>
+    </form>
+    
+    {% if resultados %}
+        <h3 style="margin-top: 2rem;">Resultados:</h3>
+        {% for client in resultados %}
+            <div class="resultado">
+                <strong>Usuario:</strong> {{ client.user }}<br>
+                <strong>Email:</strong> {{ client.email }}<br>
+                <strong>Teléfono:</strong> {{ client.phone }}<br>
+                <strong>Ciudad:</strong> {{ client.city }}
+            </div>
+        {% endfor %}
+    {% elif request.GET.user %}
+        <p style="margin-top: 1rem; color: #999;">No se encontraron resultados.</p>
+    {% endif %}
+{% endblock %}
