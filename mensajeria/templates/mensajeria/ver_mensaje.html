@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ mensaje.asunto }}{% endblock %}
+
+{% block content %}
+    <div style="margin-bottom: 1rem;">
+        <a href="{% url 'bandeja_entrada' %}" style="color: #667eea;">← Volver a Bandeja de Entrada</a>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px;">
+        <div style="border-bottom: 2px solid #ddd; padding-bottom: 1rem; margin-bottom: 1rem;">
+            <h2>{{ mensaje.asunto }}</h2>
+            <p style="color: #666; margin: 0.5rem 0;">
+                <strong>De:</strong> {{ mensaje.remitente.username }} 
+                <strong>Para:</strong> {{ mensaje.destinatario.username }}
+            </p>
+            <small style="color: #999;">{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</small>
+        </div>
+        
+        <div style="line-height: 1.8; white-space: pre-wrap;">{{ mensaje.contenido }}</div>
+        
+        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid #ddd;">
+            {% if user == mensaje.destinatario %}
+                <a href="{% url 'enviar_mensaje_a' mensaje.remitente.username %}"><button>Responder</button></a>
+            {% endif %}
+            <a href="{% url 'eliminar_mensaje' mensaje.pk %}" onclick="return confirm('¿Eliminar este mensaje?')"><button style="background: #dc3545;">Eliminar</button></a>
+        </div>
+    </div>
+{% endblock %}

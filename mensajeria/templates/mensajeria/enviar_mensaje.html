@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Enviar Mensaje{% endblock %}
+
+{% block content %}
+    <h2>Nuevo Mensaje</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <p>
+            <label for="destinatario">Para:</label>
+            <select name="destinatario" id="destinatario" required>
+                <option value="">Selecciona un usuario</option>
+                {% for usuario in usuarios %}
+                    <option value="{{ usuario.id }}" {% if destinatario_inicial and destinatario_inicial.id == usuario.id %}selected{% endif %}>
+                        {{ usuario.username }} ({{ usuario.first_name }} {{ usuario.last_name }})
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+        
+        <p>
+            <label for="asunto">Asunto:</label>
+            <input type="text" name="asunto" id="asunto" required>
+        </p>
+        
+        <p>
+            <label for="contenido">Mensaje:</label>
+            <textarea name="contenido" id="contenido" rows="8" required></textarea>
+        </p>
+        
+        <button type="submit">Enviar Mensaje</button>
+        <a href="{% url 'bandeja_entrada' %}"><button type="button" style="background: #999;">Cancelar</button></a>
+    </form>
+{% endblock %}

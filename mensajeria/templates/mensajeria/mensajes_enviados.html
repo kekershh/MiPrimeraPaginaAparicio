@@ -1,0 +1,34 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Mensajes Enviados{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Mensajes Enviados</h2>
+        <div>
+            <a href="{% url 'enviar_mensaje' %}"><button>Nuevo Mensaje</button></a>
+            <a href="{% url 'bandeja_entrada' %}"><button style="background: #6c757d;">Bandeja de Entrada</button></a>
+        </div>
+    </div>
+    
+    {% if mensajes %}
+        {% for mensaje in mensajes %}
+            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid #667eea;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="flex: 1;">
+                        <strong>Para: {{ mensaje.destinatario.username }}</strong>
+                        {% if mensaje.leido %}<span style="color: #28a745; font-size: 0.8rem; margin-left: 0.5rem;">✓ Leído</span>{% endif %}
+                        <p style="margin: 0.5rem 0;"><strong>{{ mensaje.asunto }}</strong></p>
+                        <p style="color: #666; font-size: 0.9rem;">{{ mensaje.contenido|truncatewords:20 }}</p>
+                        <small style="color: #999;">{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</small>
+                    </div>
+                    <div>
+                        <a href="{% url 'ver_mensaje' mensaje.pk %}"><button style="font-size: 0.9rem;">Ver</button></a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; color: #999; padding: 3rem;">No has enviado ningún mensaje.</p>
+    {% endif %}
+{% endblock %}

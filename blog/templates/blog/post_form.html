@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Editar{% else %}Crear{% endif %} Post{% endblock %}
+
+{% block content %}
+    <h2>{% if form.instance.pk %}Editar{% else %}Crear Nuevo{% endif %} Post</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.media }}
+        {{ form.as_p }}
+        <button type="submit">{% if form.instance.pk %}Actualizar{% else %}Publicar{% endif %} Post</button>
+        <a href="{% url 'post_list' %}"><button type="button" style="background: #999;">Cancelar</button></a>
+    </form>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Editar Perfil{% endblock %}
+
+{% block content %}
+    <h2>Editar Perfil</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <p>
+            <label>Nombre:</label>
+            <input type="text" name="first_name" value="{{ form.first_name.value }}" required>
+        </p>
+        
+        <p>
+            <label>Apellido:</label>
+            <input type="text" name="last_name" value="{{ form.last_name.value }}" required>
+        </p>
+        
+        <p>
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ form.email.value }}" required>
+        </p>
+        
+        {{ form.avatar.label_tag }}
+        {{ form.avatar }}
+        
+        {{ form.bio.label_tag }}
+        {{ form.bio }}
+        
+        {{ form.fecha_nacimiento.label_tag }}
+        {{ form.fecha_nacimiento }}
+        
+        <button type="submit" style="margin-top: 1rem;">Guardar Cambios</button>
+        <a href="{% url 'perfil' %}"><button type="button" style="background: #999;">Cancelar</button></a>
+    </form>
+{% endblock %}

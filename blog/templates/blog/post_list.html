@@ -1,0 +1,44 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Blog Posts</h2>
+        {% if user.is_authenticated %}
+            <a href="{% url 'post_create' %}"><button>Crear Nuevo Post</button></a>
+        {% endif %}
+    </div>
+    
+    {% if posts %}
+        {% for post in posts %}
+            <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #667eea;">
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                {% endif %}
+                
+                <h3 style="margin-bottom: 0.5rem;">{{ post.titulo }}</h3>
+                <p style="color: #666; margin-bottom: 1rem;">{{ post.subtitulo }}</p>
+                
+                <div style="color: #999; font-size: 0.9rem; margin-bottom: 1rem;">
+                    Por <strong>{{ post.autor.username }}</strong> | {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    {{ post.contenido|safe|truncatewords_html:30 }}
+                </div>
+                
+                <div>
+                    <a href="{% url 'post_detail' post.pk %}"><button>Leer más</button></a>
+                    
+                    {% if user == post.autor %}
+                        <a href="{% url 'post_update' post.pk %}"><button style="background: #ffc107;">Editar</button></a>
+                        <a href="{% url 'post_delete' post.pk %}"><button style="background: #dc3545;">Eliminar</button></a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; color: #999; padding: 3rem;">No hay posts aún. {% if user.is_authenticated %}<a href="{% url 'post_create' %}">¡Crea el primero!</a>{% endif %}</p>
+    {% endif %}
+{% endblock %}

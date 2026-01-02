@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+    <h2>Perfil de {{ user.username }}</h2>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-top: 1rem;">
+        {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="Avatar" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem;">
+        {% else %}
+            <div style="width: 150px; height: 150px; border-radius: 50%; background: #667eea; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; margin-bottom: 1rem;">
+                {{ user.username|first|upper }}
+            </div>
+        {% endif %}
+        
+        <p><strong>Nombre:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Usuario:</strong> {{ user.username }}</p>
+        
+        {% if profile.bio %}
+            <p><strong>Biografía:</strong> {{ profile.bio }}</p>
+        {% endif %}
+        
+        {% if profile.fecha_nacimiento %}
+            <p><strong>Fecha de nacimiento:</strong> {{ profile.fecha_nacimiento }}</p>
+        {% endif %}
+        
+        <a href="{% url 'editar_perfil' %}"><button style="margin-top: 1rem;">Editar Perfil</button></a>
+    </div>
+{% endblock %}

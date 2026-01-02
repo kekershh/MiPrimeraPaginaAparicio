@@ -1,5 +1,7 @@
 from django.db import models
 
+from django.contrib.auth.models import User
+
 class Client(models.Model):
     user = models.CharField(max_length=100, unique=True)
     password = models.CharField(max_length=100)  # En producción usarías hash, pero para el curso está bien
@@ -39,3 +41,21 @@ class Order(models.Model):
     class Meta:
         verbose_name_plural = "Orders"
         ordering = ['-fecha_orden']
+
+from ckeditor.fields import RichTextField
+
+class Post(models.Model):
+    titulo = models.CharField(max_length=200)
+    subtitulo = models.CharField(max_length=200)
+    contenido = RichTextField()
+    imagen = models.ImageField(upload_to='posts/', null=True, blank=True)
+    autor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='posts')
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    fecha_actualizacion = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return self.titulo
+    
+    class Meta:
+        verbose_name_plural = "Posts"
+        ordering = ['-fecha_creacion']
